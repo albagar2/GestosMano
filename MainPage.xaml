@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestosMano.MainPage"
+             x:Name="Pagina"
+             Title="Gestos de la mano">
+
+    <ContentPage.Resources>
+        <!-- Estilo común de las 4 celdas de la cuadrícula -->
+        <Style x:Key="EstiloCelda" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#EEEEEE" />
+            <Setter Property="Stroke" Value="#BBBBBB" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Estado del modelo de MediaPipe -->
+            <Label x:Name="LblEstado"
+                   Text="⏳ Cargando modelo de MediaPipe..."
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <!-- ZONA DE CAPTURA: HybridWebView que ejecuta MediaPipe (JavaScript)
+                 y dibuja la foto con el esqueleto de la mano -->
+            <Border StrokeShape="RoundRectangle 14" StrokeThickness="2" Stroke="#444444">
+                <HybridWebView x:Name="VisorGestos"
+                               HybridRoot="wwwroot"
+                               DefaultFile="index.html"
+                               HeightRequest="320"
+                               RawMessageReceived="OnMensajeWeb" />
+            </Border>
+
+            <!-- Botones para obtener la imagen -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button x:Name="BtnFoto"
+                        Grid.Column="0"
+                        Text="📷 Hacer foto"
+                        IsEnabled="False"
+                        Clicked="OnHacerFotoClicked" />
+                <Button x:Name="BtnGaleria"
+                        Grid.Column="1"
+                        Text="🖼 Galería"
+                        IsEnabled="False"
+                        Clicked="OnGaleriaClicked" />
+            </Grid>
+
+            <!-- Resultado de la detección -->
+            <Label x:Name="LblGesto"
+                   Text="Haz una foto a tu mano"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Confianza real devuelta por el modelo -->
+            <Label x:Name="LblConfianza" Text="Confianza: -" HorizontalOptions="Center" />
+            <ProgressBar x:Name="BarraConfianza" Progress="0" ProgressColor="#2E7D32" />
+
+            <!-- CUADRÍCULA 2x2 con los 4 gestos -->
+            <Grid RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="10"
+                  ColumnSpacing="10">
+
+                <Border x:Name="CeldaPalma" Grid.Row="0" Grid.Column="0" Style="{StaticResource EstiloCelda}">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="✋" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="Mano abierta" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Acción: saludar" FontSize="12" HorizontalOptions="Center" />
+                        <Label x:Name="LblCuentaPalma" Text="0 veces" FontSize="12" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="CeldaPuno" Grid.Row="0" Grid.Column="1" Style="{StaticResource EstiloCelda}">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="🤟" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="Te Quiero" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Acción: decir «Te quiero»" FontSize="12" HorizontalOptions="Center" />
+                        <Label x:Name="LblCuentaPuno" Text="0 veces" FontSize="12" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="CeldaPulgar" Grid.Row="1" Grid.Column="0" Style="{StaticResource EstiloCelda}">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="👍" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="Pulgar arriba" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Acción: +1 me gusta" FontSize="12" HorizontalOptions="Center" />
+                        <Label x:Name="LblCuentaPulgar" Text="0 veces" FontSize="12" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="CeldaVictoria" Grid.Row="1" Grid.Column="1" Style="{StaticResource EstiloCelda}">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="✌️" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="Victoria" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Acción: color aleatorio" FontSize="12" HorizontalOptions="Center" />
+                        <Label x:Name="LblCuentaVictoria" Text="0 veces" FontSize="12" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Acción ejecutada al detectar el gesto -->
+            <Label x:Name="LblAccion"
+                   Text="Acción: ninguna"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <!-- Marcador de "me gusta" (sube con el pulgar arriba) -->
+            <Label x:Name="LblMeGusta"
+                   Text="👍 Me gusta: 0"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

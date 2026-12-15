@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true"></application>
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<!-- Internet: para descargar el modelo de MediaPipe -->
+	<uses-permission android:name="android.permission.INTERNET" />
+	<!-- Cámara: para hacer la foto de la mano con MediaPicker -->
+	<uses-permission android:name="android.permission.CAMERA" />
+	<!-- Galería en Android 12 o anterior -->
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+	<!-- Android 11+: permite encontrar la app de cámara del móvil -->
+	<queries>
+		<intent>
+			<action android:name="android.media.action.IMAGE_CAPTURE" />
+		</intent>
+		<!-- Android 11+: permite usar la voz del sistema (TextToSpeech) -->
+		<intent>
+			<action android:name="android.intent.action.TTS_SERVICE" />
+		</intent>
+	</queries>
+</manifest>
