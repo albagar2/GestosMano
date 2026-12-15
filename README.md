@@ -24,8 +24,6 @@ que no está en la cuadrícula (`Pointing_Up`, `Thumb_Down`, `ILoveYou`) o `None
 
 |
 
-> Haced la captura en vuestro móvil y guardadla como `docs/captura.jpg`.
-
 ## API elegida y por qué
 
 Hemos elegido **detección real con la cámara** en lugar de simularla con gestos táctiles,
