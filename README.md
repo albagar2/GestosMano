@@ -20,7 +20,8 @@ que no está en la cuadrícula (`Pointing_Up`, `Thumb_Down`, `ILoveYou`) o `None
 
 | Captura en móvil real |
 |---|
-| <img width="1080" height="2460" alt="1000214651" src="https://github.com/user-attachments/assets/13dc4c24-dba2-4169-aef5-e79c4b97318f" />
+| <img width="1080" height="2460" alt="1000214651" src="https://github.com/user-attachments/assets/54ed5a3b-5ca5-4792-88ef-e4cb5bd4c6cb" />
+
 |
 
 > Haced la captura en vuestro móvil y guardadla como `docs/captura.jpg`.
